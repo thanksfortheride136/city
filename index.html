@@ -139,7 +139,7 @@ details{background:var(--soft);border-radius:14px}summary{min-height:52px;paddin
 #say button{border:0;background:none;color:var(--volt);font-weight:700;min-height:32px}
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:10px}.pics.big{grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 16px}
 .pcard{border:0;background:none;padding:0 0 6px;text-align:left;display:grid;gap:3px;align-content:start;border-radius:14px;font-size:14px;font-weight:400;line-height:1.35;position:relative;align-items:start}.pcard b{font-size:17px;line-height:1.2;margin-top:5px}.pics:not(.big) .pcard b{font-size:15px}.pcard>span:not(.pic){color:var(--dim)}.pcard em{position:absolute;left:8px;top:8px;background:#10242b;color:#fff;font-style:normal;font-size:13px;border-radius:7px;padding:3px 8px}
-.pic{display:block;width:100%;border-radius:14px;background-color:#d6e8ee;background-repeat:no-repeat}.cpic{aspect-ratio:8/5;background-image:url(cities.jpg);background-size:800% auto}.ppic{aspect-ratio:4/3;background-image:url(pieces.jpg);background-size:2000% auto}.pcard:hover .pic{outline:4px solid var(--volt)}
+.pic{display:block;width:100%;border-radius:14px;background-color:#d6e8ee;background-repeat:no-repeat}.cpic{aspect-ratio:8/5;background-image:url(cities.jpg?v=4);background-size:800% auto}.ppic{aspect-ratio:4/3;background-image:url(pieces.jpg?v=4);background-size:2000% auto}.pcard:hover .pic{outline:4px solid var(--volt)}
 .picl{margin-top:10px}.picl .pic{width:84px;flex:none;border-radius:8px}
 .hero{background:var(--volt);color:var(--on);border-radius:18px;padding:22px;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}.hero h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}.hero p{max-width:56ch}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
@@ -196,17 +196,20 @@ td{vertical-align:middle}@media(max-width:1180px){nav{order:3;width:100%}}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
-<script src="kit.js"></script>
-<script src="cities.js"></script>
-<script src="pieces.js"></script>
-<script src="moves.js"></script>
-<script src="places.js"></script>
-<script src="systems.js"></script>
-<script src="mixer.js"></script>
-<script src="content.js"></script>
-<script src="more.js"></script>
-<script src="real.js"></script>
-<script src="app.js"></script>
+<script src="kit.js?v=4"></script>
+<script src="cities.js?v=4"></script>
+<script src="pieces.js?v=4"></script>
+<script src="moves.js?v=4"></script>
+<script src="places.js?v=4"></script>
+<script src="systems.js?v=4"></script>
+<script src="extra.js?v=4"></script>
+<script src="mixer.js?v=4"></script>
+<script src="lines.js?v=4"></script>
+<script src="content.js?v=4"></script>
+<script src="more.js?v=4"></script>
+<script src="real.js?v=4"></script>
+<script src="more2.js?v=4"></script>
+<script src="app.js?v=4"></script>
 <script>
 if (!window.LAB) { document.getElementById('name').innerHTML = '<b>The cities did not load</b><span>Refresh the page to try again.</span>'; }
 </script>

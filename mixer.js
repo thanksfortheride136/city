@@ -59,7 +59,7 @@ const of = g => Object.fromEntries(Object.keys(PIECES).filter(k => k[0] === g).m
 const ROWS = {
   place: ['Where is it?', LAND], problem: ['What climate problem does it face?', PROBLEMS], pal: ['Colors', PALS], plan: ['Street layout', PLANS],
   home: ['Residential zone: homes', of('h')], home2: ['Second kind of home', {same: ['Same as the first'], ...of('h')}], shop: ['Commercial zone: shops', of('s')], shop2: ['Second kind of shop', {same: ['Same as the first'], ...of('s')}], work: ['Industrial zone: what it makes', of('w')], x1: ['Extra zone 1', XZONE], x2: ['Extra zone 2', XZONE],
-  power: ['Main power idea', of('p')], move: ['Big moving part', of('m')], go1: ['Main way to get around', of('t')], go2: ['Second way to get around', of('t')],
+  power: ['Main power idea', of('p')], move: ['Big moving part', of('m')], go1: ['Main ride: runs past every zone', of('t')], go2: ['Second ride: links the main streets', of('t')],
   serv1: ['Service 1', of('v')], serv2: ['Service 2', of('v')], fun: ['Place to have fun', of('g')], tech: ['Future technology', of('f')], access: ['Access for all', of('a')]
 };
 const MIXDEF = {place: 'river', problem: 'heat', pal: 'candy', plan: 'hms', home: 'h-tree', home2: 'same', shop: 's-corner', shop2: 'same', work: 'w-print', x1: 'park', x2: 'farm', power: 'p-wind', move: 'm-dome', go1: 't-tram', go2: 't-bike', serv1: 'v-school', serv2: 'v-clinic', fun: 'g-play', tech: 'f-drone', access: 'a-play'};
@@ -98,7 +98,7 @@ function roadsOf(plan) {
   const P = (PLANS[plan] || PLANS.hms)[1]; if (!P.startsWith('ave')) return colsOf(P.toLowerCase()).roads.map(x => ({k: 'road', x, z: 1.4}));
   const f = P.includes('F') ? z => 3.1 - z : z => z; return [{k: 'road', x: 0, z: f(3.4), r: 90, d: 49}, {k: 'road', x: -9.15, z: f(-3.5), d: 11.4}, {k: 'road', x: 9.15, z: f(-3.5), d: 11.4}];
 }
-PIECES.road = ['Street', (p, c, P, it) => road(p, 0, -(it.d || 21) / 2, 0, (it.d || 21) / 2, 0, (FT < 15 ? 24 : 44) / FT), 'Black paper, crayon lane lines, gray paper sidewalks', 'Who gets the most space on this street: cars, bikes or people?', 'Moves buses, bikes and people between zones.'];
+PIECES.road = ['Street', (p, c, P, it) => road(p, 0, -(it.d || 21) / 2, 0, (it.d || 21) / 2, 0, (FT < 15 ? 24 : 44) / FT, FT < 16 || FT > 24), 'Black paper, crayon lane lines, gray paper sidewalks', 'Who gets the most space on this street: cars, bikes or people?', 'Moves buses, bikes and people between zones.'];
 
 /* ---------- A random city that makes sense ---------- */
 const LTAG = {coast: 'sea', desert: 'hot dry', mountain: 'cold high', river: 'wet', plains: 'dry', snow: 'cold', parking: 'town', highway: 'town', island: 'sea hot', delta: 'sea wet', cliff: 'high sea', jungle: 'hot wet', swamp: 'wet hot', volcano: 'high', arctic: 'cold sea', lake: 'wet', canyon: 'hot dry high', savanna: 'hot dry', vineyard: 'dry high', harbor: 'sea town', tundra: 'cold', oasis: 'hot dry', railyard: 'town', airport: 'town', quarry: 'dry high', landfill: 'town', downtown: 'town', suburb: 'town', ocean: 'sea', valley: 'wet high', redwood: 'high', factorytown: 'town'};

@@ -102,7 +102,13 @@ function sync() {   // redraw only what changed
   const b = CB(); if (!ok || S.view !== 'build' && b === S.b) return; const want = new Set(b.items.map(i => i.id)); for (const [id, q] of items3) if (!want.has(id)) { toss(q.o); items3.delete(id); }
   if (land3?.key !== b.m.place) { if (land3) toss(land3.g); const g = new T.Group(); FT = 20; ambient = []; LAND[b.m.place][3](g); merge(g); root.add(g); land3 = {g, key: b.m.place, amb: ambient}; ambient = []; }
   b.items.forEach(it => { let q = items3.get(it.id); if (!q || q.key !== keyOf(it)) { if (q) toss(q.o); q = make(it); items3.set(it.id, q); root.add(q.o); } place3(it); });
-  const mv = [...items3.values()].filter(q => q.mv).map(q => q.mv); motion = {sec: 13, loop: 1, n: mv.length, set: t => mv.forEach(m => m.set(m.loop ? t : t < .5 ? t * 2 : 2 - t * 2))}; fitIn(item(S.sel)); motion.set(clampN(mt, 0, 1)); amb = [...land3.amb, ...[...items3.values()].flatMap(q => q.amb)]; wire(); outline();
+  const mv = [...items3.values()].filter(q => q.mv).map(q => q.mv); motion = {sec: 13, loop: 1, n: mv.length, set: t => mv.forEach(m => m.set(m.loop ? t : t < .5 ? t * 2 : 2 - t * 2))}; fitIn(item(S.sel)); motion.set(clampN(mt, 0, 1)); amb = [...land3.amb, ...[...items3.values()].flatMap(q => q.amb)]; ride3(b); wire(); outline();
+}
+let line3 = null;
+function ride3(b) {   // rides that run through the whole city, as long as the streets are where the layout put them
+  const R = roadsOf(b.m.plan), here = b.items.filter(i => i.k === 'road'), fits = here.length === R.length && R.every(r => here.some(i => Math.abs(i.x - r.x) < .3 && Math.abs(i.z - r.z) < .3 && i.r === (r.r || 0) && i.s === 1)), go = g => b.items.find(i => i.g === g)?.k, key = JSON.stringify([fits, b.m.plan, b.m.pal, b.scales[0].ft, go('go1'), go('go2')]);
+  if (line3?.key !== key || line3.g.parent !== root) { if (line3) toss(line3.g); const g = new T.Group(); root.add(g); const a = fits ? cityLines(g, b, merge) : []; g.children.filter(c => !c.userData.live).forEach(merge); line3 = {g, key, amb: a}; ambient = []; }
+  amb.push(...line3.amb);
 }
 function wire() { // yellow lines from the first power piece to the buildings
   if (flowG) toss(flowG); flowG = new T.Group(); root.add(flowG); const src = CB().items.find(i => i.k[0] === 'p'); if (!src) return; const y = it => .8 + Math.min(6, extent(it).h);
@@ -411,7 +417,7 @@ function openFiles() { save(); const d = $('files'); d.replaceChildren(el('div',
 
 /* ---------- Front page: every city, in a new order each visit ---------- */
 const pics = (kind, i, cols, rows) => { const s = el('span', {className: 'pic ' + kind, 'aria-hidden': 'true'}); s.style.backgroundPosition = `${i % cols / (cols - 1) * 100}% ${Math.floor(i / cols) / (rows - 1) * 100}%`; return s; };
-const cityPic = i => pics('cpic', i, 8, 11), PKEYS = Object.keys(PIECES), piecePic = k => pics('ppic', PKEYS.indexOf(k), 20, 22);
+const cityPic = i => pics('cpic', i, 8, Math.ceil(CITIES.length / 8)), PKEYS = Object.keys(PIECES), piecePic = k => pics('ppic', PKEYS.indexOf(k), 20, Math.ceil(PKEYS.length / 20));
 const picCard = (p, t, note, go, mark) => el('button', {type: 'button', className: 'pcard', onclick: go}, p, el('b', {textContent: t}), el('span', {textContent: note}), mark && el('em', {textContent: mark}));
 const order = CITIES.map((_, i) => i); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
 const gf = {t: '', place: '', problem: ''}, been = c => S.seen.some(s => s.startsWith(c.id));
