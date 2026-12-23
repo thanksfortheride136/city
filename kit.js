@@ -10,6 +10,7 @@ const shiny = c => mats['s' + c] = mats['s' + c] || new T.MeshPhongMaterial({col
 function lamp(c) { const k = 'l' + c; if (!mats[k]) { mats[k] = new T.MeshLambertMaterial({color: c, emissive: c, emissiveIntensity: 0}); nightMats.push(mats[k]); } return mats[k]; }
 
 function add(p, geo, c, x = 0, y = 0, z = 0) {
+  if (CRAFT.on) return CRAFT.shape(p, geo, c, x, y, z);
   const m = new T.Mesh(geo, mat(c)); m.position.set(x, y, z);
   m.castShadow = !(m.material.transparent); m.receiveShadow = true; p.add(m); return m;
 }
